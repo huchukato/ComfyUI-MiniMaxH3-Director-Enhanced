@@ -332,6 +332,10 @@ The Connector collects everything the Director needs: the models, the text encod
 Connect a new card to the last empty *context* input; a new empty input appears. The **preview VAE** shows every render
 part while it is being made; without it the render works the same, only without the live picture.
 
+> **Bypass does not hide a card.** Content cards travel inside the *context* pipe, not as direct inputs, so a bypassed
+> (muted) card is still collected by the Connector and still counts as an active reference — and bypassing the preview
+> VAE breaks the run. To exclude a card, unwire its *context* cable or delete the node.
+
 ### 3 · H3 AI Loader (optional)
 
 ![H3 AI Loader](js/guide/images/wf2-ai-loader.jpg)
