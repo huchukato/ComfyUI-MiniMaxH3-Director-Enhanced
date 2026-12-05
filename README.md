@@ -10,6 +10,7 @@ see the exact prompt the model will receive while you are still editing it.
 [![version](https://img.shields.io/badge/version-1.1.0-brightgreen)](CHANGELOG.md)
 [![Registry](https://img.shields.io/badge/ComfyUI_Registry-install_from_Manager-8A2BE2)](https://registry.comfy.org/publishers/huchukato/nodes/minimaxh3-director-enhanced)
 [![stars](https://img.shields.io/github/stars/huchukato/ComfyUI-MiniMaxH3-Director-Enhanced?style=social)](https://github.com/huchukato/ComfyUI-MiniMaxH3-Director-Enhanced/stargazers)
+[![Join the ForgeHub Discord](https://discord.com/api/guilds/1578889783093231737/widget.png?style=banner2)](https://discord.gg/kFJ26Hvazm)
 
 ![MiniMax H3 Director Enhanced](banner.png)
 
