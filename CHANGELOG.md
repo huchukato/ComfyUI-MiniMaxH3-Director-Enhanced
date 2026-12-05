@@ -1,3 +1,16 @@
+## 1.2.6
+
+**TagForge wildcards inside the Director's own texts** — `__wildcard__` and
+`{a|b}` groups in the idea, shots, soundscape, music, prepend text and prompt
+override are expanded when the context is built, so the live plan panel ("Make
+H3 prompt") shows the same expanded prompts a run will sample. An upstream
+Wildcard Processor node cannot cover that path: it only resolves at execution
+time. When the ComfyUI-TagForge pack is installed its own loader does the work
+(same directories, same syntax); otherwise a compatible engine scans
+`custom_nodes/*/wildcards` and `models/wildcards` itself. The roll is seeded
+from the raw texts: identical plans expand identically, editing any field
+re-rolls.
+
 ## 1.2.5
 
 **Analyze asks only for a description** — the Context card's content, usage and
