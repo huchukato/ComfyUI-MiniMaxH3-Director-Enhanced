@@ -1,6 +1,7 @@
 """Validate an editable scene suggestion before it can change a user's project."""
 import json
 
+from . import wildcards
 from .ai_json import read_object
 from .context import DirectorContext
 from .context_build import card_id, widget_text
@@ -47,7 +48,10 @@ def story(idea, contexts):
     """What the video is about: the Prompt, and every Text card used as Scene. Either place works for the AI."""
     notes = [widget_text(entry["widgets"], "text").strip() for entry in contexts
              if entry.get("media") == "text" and "scene" in _roles(entry["widgets"])]
-    return "\n\n".join(text for text in [idea.strip(), *notes] if text)
+    text = "\n\n".join(text for text in [idea.strip(), *notes] if text)
+    # __wildcard__ expands at compile (DirectorContext), but that is after the AI wrote its shots — expand here too or
+    # the planner sees an opaque token and quietly drops the content (2026-12-09).
+    return wildcards.expand(text)
 
 
 def _roles(widgets):
