@@ -15,7 +15,7 @@ from ..adapters.part_writer import write
 from ..adapters.storyboard_ai import texts
 from ..core.analysis import ProviderConfig
 from ..core.fields import need_dict
-from ..core.garage_presets import names as garage_preset_names
+from ..core.garage_presets import studio_names as garage_preset_names
 from .context_routes import key_root
 
 

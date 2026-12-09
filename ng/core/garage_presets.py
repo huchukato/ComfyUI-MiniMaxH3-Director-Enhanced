@@ -48,6 +48,13 @@ def names():
     return [name for name in getattr(mod, "VL_PRESET_NAMES", []) if name.startswith("MiniMax")]
 
 
+def studio_names():
+    """The Studio's Style select: only the presets written for the Director ("MiniMax › Director …").
+    The mode presets (I2VA, R2VA, FL2VA, T2I, Edit) are whole prompt-writer systems for Enhance
+    Prompt and QwenVL-Mod; fed to the part writer as style guidance they only add format noise."""
+    return [name for name in names() if name.startswith("MiniMax › Director")]
+
+
 def text(name, duration=None):
     """The preset's prompt text for a duration key ("5s".."20s") or its default; "" when unknown."""
     mod = _module()
