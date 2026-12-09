@@ -1,3 +1,13 @@
+## 1.3.0
+
+**Studio Style presets, owned by the pack** — the Style select in Make H3 prompt
+now reads `ng/director_presets.json` (shipped with the node, one entry: NSFW)
+instead of the Garage catalog. Those presets are whole prompt-writer systems
+made for Enhance Prompt and QwenVL-Mod; fed to the part writer as guidance they
+only added format noise. A Director preset is pure writing direction — the part
+writer keeps its own field contract either way. Add a name + text to the JSON
+and it appears in the select.
+
 ## 1.2.9
 
 **Generated media on Context cards queues and runs** — 1.2.8 resolved
