@@ -1,3 +1,18 @@
+## 1.2.7
+
+**Wildcards reach the AI planners** — Auto Direct and "Make H3 prompt" sent the
+raw `__wildcard__` token to the model, which could not read it and quietly
+wrote shots around the missing content. The story the AI sees now expands the
+Prompt and the Scene Text cards first, so the planned shots narrate the
+expanded content. Expansion still rolls once at planning; a wildcard typed into
+a shot's own text keeps re-rolling at run time.
+
+**ComfyUI media-list drops on Context cards** — dragging a generated image,
+video or audio file from ComfyUI's media list onto a card no longer asks for a
+download and re-upload: `/view` links resolve through the new `/ng/media/import`
+route, which points the card at files already in `input/` and copies
+`output/`/`temp` files into it (name clashes deduplicated by content).
+
 ## 1.2.6
 
 **TagForge wildcards inside the Director's own texts** — `__wildcard__` and
