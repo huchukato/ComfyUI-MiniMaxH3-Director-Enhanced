@@ -1,3 +1,13 @@
+## 1.3.1
+
+**Studio fixes on top of 1.3.0** — a Style preset saved before the select moved
+to pack-owned names left the dropdown blank (the select now falls back to the
+first option when the saved value matches nothing). And an @handle the part
+writer copied out of the story or the figures — "@Ania" — reached the final
+prompt verbatim: checks only validated <...> labels. The answer now resolves
+handles back to the card's label (<Subject> preferred over <Picture>) and an
+unresolvable handle is refused.
+
 ## 1.3.0
 
 **Studio Style presets, owned by the pack** — the Style select in Make H3 prompt
