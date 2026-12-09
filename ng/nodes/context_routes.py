@@ -148,6 +148,17 @@ async def import_picture(request):
         return web.json_response({"ok": False, "error": str(error)}, status=400)
 
 
+@PromptServer.instance.routes.post("/ng/media/import")
+async def import_dropped_media(request):
+    """A generated file dragged from ComfyUI's media list onto a card: copied into input so the card's file list sees it."""
+    try:
+        data = await request.json()
+        source = await asyncio.to_thread(control_files.import_media, data["filename"], data["subfolder"], data["media"], data.get("type", "output"))
+        return web.json_response({"ok": True, "source": source})
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return web.json_response({"ok": False, "error": str(error)}, status=400)
+
+
 @PromptServer.instance.routes.post("/ng/example_media")
 async def copy_example_media(request):
     """The example files a workflow being opened names, into the input folder (issue #35: not on start)."""

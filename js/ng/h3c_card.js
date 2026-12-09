@@ -21,7 +21,7 @@ import { assetChoices, assetSubjects, restoreAssetWidget } from "./ng_asset_rela
 import { subjectChoices } from "./ng_subjects.js";
 import { followNoteRenames, knownNames } from "./ng_references.js";
 import { noteGrowth, followDraggedHeight, pushOnGrowth } from "./ng_layout.js";
-import { dropTarget } from "./ng_drop.js";
+import { dropTarget, viewSource } from "./ng_drop.js";
 import { controlBox } from "./h3c_control.js";
 import { controlGraph, controlSetup } from "./h3c_control_graph.js";
 import { runJob } from "./h3b_queue.js";
@@ -393,7 +393,17 @@ function attach(node, media) {
   };
   // A file dragged onto the card goes through ComfyUI's own upload of this node (the same as dropping it on a Load Image).
   if (media !== "text") dropTarget(root, async (event) => {
-    if (!(node.onDragOver?.(event) && await node.onDragDrop?.(event))) say(`Drop a ${media} file here.`, true);
+    if (node.onDragOver?.(event) && await node.onDragDrop?.(event)) return;
+    // A generated file dragged from ComfyUI's media list arrives as a /view link: an input file goes on the card
+    // as it is, an output/temp one is copied into input first — the card's file list only sees input.
+    const source = viewSource(event);
+    if (!source) { say(`Drop a ${media} file here.`, true); return; }
+    try {
+      const name = source.type === "input" ? [source.subfolder, source.filename].filter(Boolean).join("/")
+        : (await request(api, "/ng/media/import", { ...source, media })).source;
+      applyValues(node, { [media]: name });
+      say(`${name} is on the card.`);
+    } catch (error) { say(error.message, true); }
   });
   // The card shows its own picture or video. ComfyUI's preview of the upload widget would come below it, and in Vue mode
   // (measured 2026-10-25: 228 px) outside the node's size, over the node below.
