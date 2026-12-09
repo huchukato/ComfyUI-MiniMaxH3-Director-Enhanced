@@ -8,6 +8,7 @@ import folder_paths
 from comfy_api.latest import io
 
 from ..adapters import probe
+from ..adapters.paths import input_path
 from ..core.context import CONTENT_BY_MEDIA, PRESERVE, USAGE_BY_MEDIA
 from ..core.context_build import item_from_widgets
 from ..core.context_options import ContextOptions
@@ -69,6 +70,15 @@ class NGContextImage(io.ComfyNode):
                          outputs=[NGContext.Output(display_name="context")])
 
     @classmethod
+    def validate_inputs(cls, image):
+        try:
+            if input_path(image):
+                return True
+        except ValueError:
+            pass
+        return "Invalid image file: {}".format(image)
+
+    @classmethod
     def fingerprint_inputs(cls, image, **_):
         return probe.file_stamp(image)
 
@@ -85,6 +95,15 @@ class NGContextVideo(io.ComfyNode):
                          description="A video reference, a Canny/Pose/Depth control video, or an Inpaint source with a mask on the Control lane.",
                          inputs=[io.Combo.Input("video", options=_files(["video"]), upload=io.UploadType.video)] + _common_inputs("video") + _identity_inputs() + _subject_inputs(),
                          outputs=[NGContext.Output(display_name="context")])
+
+    @classmethod
+    def validate_inputs(cls, video):
+        try:
+            if input_path(video):
+                return True
+        except ValueError:
+            pass
+        return "Invalid video file: {}".format(video)
 
     @classmethod
     def fingerprint_inputs(cls, video, context_options="", **_):
@@ -107,6 +126,15 @@ class NGContextAudio(io.ComfyNode):
                          inputs=[io.Combo.Input("audio", options=_files(["audio", "video"]), upload=io.UploadType.audio)] + _common_inputs("audio") + [
                              io.String.Input("speaker", default="", tooltip="Voice only: the name of the character who speaks with this voice.")] + _identity_inputs(),
                          outputs=[NGContext.Output(display_name="context")])
+
+    @classmethod
+    def validate_inputs(cls, audio):
+        try:
+            if input_path(audio):
+                return True
+        except ValueError:
+            pass
+        return "Invalid audio file: {}".format(audio)
 
     @classmethod
     def fingerprint_inputs(cls, audio, **_):
