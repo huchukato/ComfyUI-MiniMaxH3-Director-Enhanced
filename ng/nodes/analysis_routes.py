@@ -15,6 +15,7 @@ from ..adapters.part_writer import write
 from ..adapters.storyboard_ai import texts
 from ..core.analysis import ProviderConfig
 from ..core.fields import need_dict
+from ..core.director_presets import names as style_preset_names
 
 from .context_routes import key_root
 
@@ -72,6 +73,12 @@ async def direct_scenes(request):
     except (ValueError, KeyError, TypeError, OSError, aiohttp.ClientError, asyncio.TimeoutError) as error:
         return _failure(error)
 
+
+
+@PromptServer.instance.routes.get("/ng/style_presets")
+async def style_presets(request):
+    """The pack's own style-preset names for the Studio's Style select (ng/director_presets.json)."""
+    return web.json_response({"ok": True, "names": await asyncio.to_thread(style_preset_names)})
 
 
 @PromptServer.instance.routes.post("/ng/write_part")

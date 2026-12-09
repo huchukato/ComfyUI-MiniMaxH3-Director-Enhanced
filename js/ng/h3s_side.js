@@ -139,6 +139,9 @@ const EFFECT_HINT = "An official MiniMax H3 effect such as Bullet time. It takes
 export const loadEffects = (api) => api.fetchApi("/embeddings").then((response) => response.json())
   .then((names) => names.filter((name) => /^minimaxh3_/i.test(name)).sort()).catch(() => []);
 
+// The pack's own Style presets for the write-part step (ng/director_presets.json on the node).
+export const loadStylePresets = (api) => api.fetchApi("/ng/style_presets").then((response) => response.json())
+  .then((data) => (data.ok ? data.names || [] : [])).catch(() => []);
 const effectLabel = (name) => name.replace(/^minimaxh3_/i, "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
 
 function effectField(S, actions, shot) {
