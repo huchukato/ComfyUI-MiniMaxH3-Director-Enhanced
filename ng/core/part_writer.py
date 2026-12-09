@@ -45,6 +45,19 @@ def _pictures(chunk, contexts):
     return [("", card_id(entry)) for entry in contexts if entry.get("media") == "image" and entry["widgets"].get("image")][:4]
 
 
+def _names(chunk, context):
+    """Card name -> its <...> label in this part's compiled prompt, so a written @handle resolves back to the label.
+    A character card owns both <Picture N> (its image) and <Subject N> (the figure): prose names the figure."""
+    order = ("<Subject ", "<Picture ", "<Video ", "<Audio ")
+    by_name = {}
+    for label, cid in chunk.get("prompt_labels", {}).items():
+        item = context.item(cid)
+        if item is not None and item.name:
+            by_name.setdefault(item.name, []).append(label)
+    return {name: min(found, key=lambda label: next((i for i, prefix in enumerate(order) if label.startswith(prefix)),
+                                                    len(order))) for name, found in by_name.items()}
+
+
 def brief(director, contexts, index, probe=None, quick=None):
     view = plan_preview({"director": _without_own(director), "contexts": contexts}, probe=probe)
     if not view["ok"]:
@@ -59,7 +72,7 @@ def brief(director, contexts, index, probe=None, quick=None):
     return {"index": index, "key": chunk["prompt_key"], "compiled": chunk["prompt"], "mode": chunk["mode"],
             "seconds": chunk["sampled_frames"] / 24.0, "continues": chunk["head_frames"] > 0, "parts": len(view["chunks"]),
             "story": "\n\n".join(text for text in [context.idea.strip(), *scenes] if text), "figures": figures,
-            "guidance": guidance(quick), "pictures": _pictures(chunk, contexts)}
+            "guidance": guidance(quick), "pictures": _pictures(chunk, contexts), "names": _names(chunk, context)}
 
 
 def write_prompt(facts):
@@ -69,7 +82,7 @@ def write_prompt(facts):
 
 def finish(answer, facts):
     """What the Studio shows for Accept: the checked prompt, or why the AI's version was refused (then nothing changes)."""
-    text, problems = check(facts["compiled"], answer)
+    text, problems = check(facts["compiled"], answer, facts.get("names"))
     # Whole song (2026-10-05): 5 of 18 parts came back with the compiled description word for word, which passes every
     # check; the Studio says so instead of offering it as a rewrite.
     same = bool(text) and " ".join(text.split()) == " ".join(facts["compiled"].split())

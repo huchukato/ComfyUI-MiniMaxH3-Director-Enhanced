@@ -12,6 +12,8 @@ plan changes (timing, shots, media, Look), the key no longer matches, the compil
 import hashlib
 import re
 
+from .mentions import replace_mentions
+
 SECTIONS = ("subject_definitions", "summary", "retention_analysis", "detailed_description", "integrated_multimodal_description",
             "overall_soundscape", "non_diegetic_music")
 HEADER_RE = re.compile(r"(?m)^(%s):[ \t]*" % "|".join(SECTIONS))
@@ -140,6 +142,8 @@ def request(compiled, mode, seconds, story="", figures="", continues=False, part
             if DIALOGUE_RE.search(body) else ""),
         ("Use only these labels: %s, and keep the speaker IDs such as (S1)." % ", ".join(labels)) if labels
         else "Use no <...> labels; keep the speaker IDs such as (S1).",
+        "Never write an @handle: a name like @Jane in the story or figures stands for a figure - write its label, "
+        "or describe it when it has none.",
         "The draft is only a skeleton: write new sentences of your own, two or three for every shot, describing what is visible "
         "and audible: appearance, position in the frame, actions and small movements, facial expression, light, and the camera "
         "movement as a sentence with amplitude and speed (e.g. The camera pushes in with small amplitude at slow speed), or The camera "
@@ -264,7 +268,7 @@ def _summary(sections, written):
     written = re.sub(r"^\s*\[[^\]]*\]\s*", "", written or "").strip()
     defined = set(LABEL_RE.findall(sections.get("subject_definitions", "")))
     if (not prefix or not 5 <= len(written.split()) <= 120 or "<d>" in written or NESTED_RE.search(written)
-            or not set(LABEL_RE.findall(written)) <= defined):
+            or "@" in written or not set(LABEL_RE.findall(written)) <= defined):
         return planned
     return "%s %s" % (prefix.group(0), written)
 
@@ -286,12 +290,16 @@ def _anchors(written, head):
     return written
 
 
-def check(compiled, answer):
-    """(final prompt, problems). With problems the final prompt is None and the compiled prompt is to be kept."""
+def check(compiled, answer, names=None):
+    """(final prompt, problems). With problems the final prompt is None and the compiled prompt is to be kept.
+
+    names: card name to its <...> label; an @handle the AI copied out of the story or figures resolves back to it."""
     head, sections = split_sections(compiled)
     name = _body_name(sections)
     body = sections.get(name, "")
     fields = _answer_fields(answer)
+    if names:
+        fields = {key: replace_mentions(value, names) for key, value in fields.items()}
     written = _anchors(repair(fields.get("description", ""), body), head)
     problems = []
     if len(written.split()) < MIN_WORDS:
@@ -309,6 +317,9 @@ def check(compiled, answer):
         problems.append("a planned subject label is missing")
     if not set(SPEAKER_RE.findall(body)) <= set(SPEAKER_RE.findall(written)):
         problems.append("a speaker ID such as (S1) is missing")
+    handles = sorted(set(re.findall(r"@[A-Za-z][\w.-]*", written)))
+    if handles:
+        problems.append("it names a card by its handle (%s); use its label or describe it" % ", ".join(handles))
     if NESTED_RE.search(written) or ("summary" in fields and "summary" not in sections):
         problems.append("it nests another prompt section inside the description")
     if problems:

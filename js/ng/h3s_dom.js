@@ -64,6 +64,8 @@ export function select(options, value, onchange, props = {}) {
     } else node.append(h("option", { value: option[0] }, option[1]));
   }
   node.value = String(value);
+  // A saved value that is no longer an option leaves the select blank; fall back to the first option.
+  if (node.selectedIndex < 0 && node.options.length) node.selectedIndex = 0;
   return node;
 }
 

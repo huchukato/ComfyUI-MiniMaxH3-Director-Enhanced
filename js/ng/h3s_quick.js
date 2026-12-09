@@ -43,6 +43,6 @@ export function quickView(S, actions) {
     select(SPEECH, quick.speech, (value) => actions.setQuick("speech", value), { "aria-label": "Speech", ...small }),
     quick.speech === "none" ? null : select(LANGUAGES, quick.language, (value) => actions.setQuick("language", value), { "aria-label": "Language of the words", ...small }),
     (S.presetNames || []).length ? select([["", "Style: default"], ...S.presetNames.map((name) => [name, name])],
-      quick.preset || "", (value) => actions.setQuick("preset", value), { "aria-label": "Style preset", ...small }) : null,
+      S.presetNames.includes(quick.preset) ? quick.preset : "", (value) => actions.setQuick("preset", value), { "aria-label": "Style preset", ...small }) : null,
     tip(about), why ? h("span", { class: "h3s-warn", style: { fontSize: "12px" } }, why) : null];
 }
