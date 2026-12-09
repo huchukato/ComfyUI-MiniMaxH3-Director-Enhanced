@@ -1,3 +1,11 @@
+## 1.2.8
+
+**Generated files on Context cards, no re-upload** — a media-list drop lands on
+the card as `name [output]` (ComfyUI's own annotation), but only ` [input]` was
+understood, so Analyze and every later read reported the file missing.
+`input_path` now resolves the `[input]`/`[output]`/`[temp]` annotations in their
+own folders: output and temp files go straight on a card where they live.
+
 ## 1.2.7
 
 **Wildcards reach the AI planners** — Auto Direct and "Make H3 prompt" sent the
