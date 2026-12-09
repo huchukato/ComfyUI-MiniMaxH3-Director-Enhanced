@@ -1,3 +1,11 @@
+## 1.2.9
+
+**Generated media on Context cards queues and runs** — 1.2.8 resolved
+`name [output]`/`[temp]` for file reads, but queue-time combo validation still
+rejected the value outright. The three media cards now carry `validate_inputs`
+(LoadImage's `VALIDATE_INPUTS` pattern): the annotated value is admitted when
+the file exists in its folder, and the other combos keep their checks.
+
 ## 1.2.8
 
 **Generated files on Context cards, no re-upload** — a media-list drop lands on
