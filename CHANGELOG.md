@@ -1,3 +1,11 @@
+## 1.3.2
+
+**beta57 scheduler, vendored** — the pack now registers `beta57` into ComfyUI's
+scheduler list (the stock `beta` schedule with alpha=0.5/beta=0.7, same
+definition as RES4LYF's — which you no longer need installed just for it). Shows
+up in the scheduler dropdown of standard sampler nodes; benchmarks on MMH3
+checkpoints show a consistent ~10–25% sharpness lift over `beta`.
+
 ## 1.3.1
 
 **Studio fixes on top of 1.3.0** — a Style preset saved before the select moved

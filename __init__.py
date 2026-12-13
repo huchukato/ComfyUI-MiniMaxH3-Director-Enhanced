@@ -1,5 +1,16 @@
 from comfy_api.latest import ComfyExtension, io
 from typing_extensions import override
+from functools import partial
+
+import comfy.samplers
+from comfy.samplers import SchedulerHandler, SCHEDULER_HANDLERS, SCHEDULER_NAMES
+
+if "beta57" not in SCHEDULER_HANDLERS:
+    SCHEDULER_HANDLERS["beta57"] = SchedulerHandler(
+        handler=partial(comfy.samplers.beta_scheduler, alpha=0.5, beta=0.7),
+        use_ms=True,
+    )
+    SCHEDULER_NAMES.append("beta57")
 
 from .minimax_director import MiniMaxH3Director
 from .minimax_enhance import MiniMaxH3EnhancePrompt
