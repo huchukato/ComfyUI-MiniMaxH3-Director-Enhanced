@@ -12,7 +12,7 @@ see the exact prompt the model will receive while you are still editing it.
 [![stars](https://img.shields.io/github/stars/huchukato/ComfyUI-MiniMaxH3-Director-Enhanced?style=social)](https://github.com/huchukato/ComfyUI-MiniMaxH3-Director-Enhanced/stargazers)
 [![Discord](https://img.shields.io/discord/1578889783093231737?style=for-the-badge&logo=discord&logoColor=white&label=Discord&color=5865F2)](https://discord.gg/kFJ26Hvazm) <a href="https://ko-fi.com/S6S21U9QDE"><img src="https://ko-fi.com/img/githubbutton_sm.svg" height="28" alt="ko-fi"></a>
 
-![MiniMax H3 Director Enhanced](banner.png)
+![MiniMax H3 Director Enhanced](https://raw.githubusercontent.com/huchukato/ComfyUI-MiniMaxH3-Director-Enhanced/main/site.jpg)
 
 ![The MiniMax H3 Director node](docs/images/director-node.png)
 
