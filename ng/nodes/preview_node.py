@@ -51,6 +51,7 @@ class NGH3Preview(io.ComfyNode):
     def execute(cls, model, vae=None, **values):
         resolved = _resolve_vae(vae)
         if resolved is None:
+            log.warning("[H3 Director] no H3 TAEHV VAE found — live preview disabled.")
             return io.NodeOutput(model)
         return execute_preview(cls, model, resolved, **values)
 

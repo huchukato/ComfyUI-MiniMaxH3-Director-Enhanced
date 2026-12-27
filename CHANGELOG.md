@@ -1,3 +1,11 @@
+## 1.3.3
+
+**Live-preview diagnostics** — `PreviewWorker.offer` now logs once why a preview
+offer was dropped (latent type/shape/shape list) instead of failing silently,
+and `NGH3Preview` warns when no H3 TAEHV VAE is available and it passes the
+model through unmodified. Makes serverless runs (no GUI) debuggable — the
+handler surfaces warnings in the worker log.
+
 ## 1.3.2
 
 **beta57 scheduler, vendored** — the pack now registers `beta57` into ComfyUI's

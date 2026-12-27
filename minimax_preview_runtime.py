@@ -113,6 +113,7 @@ class PreviewWorker:
         self.failed = False
         self.thread = None
         self.deadline = 0.0
+        self.gate_logged = False
         self.client_id = getattr(server.PromptServer.instance, "client_id", None)
 
     def send(self, data):
@@ -126,6 +127,10 @@ class PreviewWorker:
             return
         video = video_stream(x0, latent_shapes)
         if video is None or video.ndim != 5 or video.shape[1] != 24 or any(size <= 0 for size in video.shape):
+            if not self.gate_logged:
+                self.gate_logged = True
+                log.warning("[MiniMaxDirector] preview offer dropped: x0=%s video=%s latent_shapes=%s",
+                            type(x0).__name__, getattr(video, "shape", None), latent_shapes)
             return
         start = time.monotonic()
         self.send({"status": "Updating TAEHV…", "step": int(step) + 1, "total_steps": int(total_steps)})
